@@ -1,0 +1,37 @@
+/* Tailwind's three directives — these get expanded into real CSS by PostCSS. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles applied globally. */
+html, body {
+  background: #f5f1e8;
+  color: #1a1f1c;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper-like grain texture across the whole app.
+   Uses a layered SVG noise — no extra image files needed. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Staggered fade-in used on page loads. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.5s ease-out both; }
+
+/* Custom scrollbar to match the theme. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #ebe5d3; }
+::-webkit-scrollbar-thumb { background: #0f3d2e; }
+::-webkit-scrollbar-thumb:hover { background: #2d5a3d; }
